@@ -229,3 +229,10 @@ body.print{overflow:visible;height:auto;width:1920px;background:white}body.print
 .static .metric-sparks,body.print .metric-sparks{display:none!important}
 .static .metrics-summary,body.print .metrics-summary{opacity:1!important;visibility:visible!important;transform:none!important}
 @media print{.timemetrics .metricsgrid.metrics7{opacity:.25!important;visibility:visible!important;transform:scale(.96)!important;filter:blur(2px)!important}.metric-sparks{display:none!important}.metrics-summary{opacity:1!important;visibility:visible!important;transform:none!important}}
+/* 42차: 새 영상 4장(008·068·044·134) 및 영상 미생성 시 빈 상자 스타일 */
+.vD12{background:#F8F4FE}.vD12 .vframe{border:4px solid #7A10B8;border-radius:14px;box-shadow:-14px 14px 0 #7353EA,0 18px 42px #7353EA22}
+.vD11{background:#FFFFFF}.vD11 .vframe{border:3px solid #D8D1FA;border-radius:26px;box-shadow:0 22px 54px #7353EA24}
+.vD13{background:#231538}.vD13 .vframe{border:4px solid #E9E2FF;border-radius:16px;box-shadow:0 0 0 8px #9986FE34,0 22px 52px #0f071c}
+.vD14{background:repeating-linear-gradient(135deg,#F6F4FE 0 28px,#EFE9FD 28px 56px)}.vD14 .vframe{border:5px solid #191F28;border-radius:18px;box-shadow:14px 14px 0 #B853EA}
+.vframe.vframe-empty{background:linear-gradient(145deg,#F6F4FE,#EFE7FD)}.dark .vframe.vframe-empty{background:linear-gradient(145deg,#2E1E4A,#211533)}
+.empty-poster{background:linear-gradient(145deg,#F6F4FE,#EFE7FD)}.dark .empty-poster{background:linear-gradient(145deg,#2E1E4A,#211533)}
