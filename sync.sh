@@ -26,4 +26,26 @@ j=open(js,encoding='utf-8').read().replace("fetch('대본.md'","fetch('notes.md'
 assert "notes.md" in j
 open(js,'w',encoding='utf-8').write(j)
 PY
+
+# 휴대폰용으로 큰 그림을 WebP로 줄이고 참조를 바꿉니다(원본 덱은 그대로)
+python3 - "$OUT" <<'PY'
+import os,re,sys
+from PIL import Image
+out=sys.argv[1]; mapping={}
+for root,_,files in os.walk(os.path.join(out,'assets')):
+    for f in files:
+        if not f.lower().endswith('.png'): continue
+        p=os.path.join(root,f)
+        if os.path.getsize(p)<250_000: continue
+        im=Image.open(p); im.load()
+        if im.width>1200: im=im.resize((1200,round(im.height*1200/im.width)),Image.LANCZOS)
+        w=p[:-4]+'.webp'; im.save(w,'WEBP',quality=84,method=6)
+        os.remove(p)
+        mapping[os.path.relpath(p,out)]=os.path.relpath(w,out)
+for name in ('index.html','deck.css','deck.js'):
+    fp=os.path.join(out,name); t=open(fp,encoding='utf-8').read()
+    for a,b in mapping.items(): t=t.replace(a,b)
+    open(fp,'w',encoding='utf-8').write(t)
+print('WebP로 바꾼 그림',len(mapping),'장')
+PY
 echo "public 준비 끝: $(du -sh "$OUT" | cut -f1), 파일 $(find "$OUT" -type f | wc -l | tr -d ' ')개"
