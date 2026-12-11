@@ -278,7 +278,7 @@ function syncNotes(){
  const start=notes.indexOf(m[0])+m[0].length;let end=notes.slice(start).search(/^#{1,6}\s*\d+(?:\s|[.·:])/m);
  box.textContent=notes.slice(start,end<0?undefined:start+end).trim()||'대본 준비 중';
 }
-async function loadNotes(){try{let r=await fetch('대본.md',{cache:'no-store'});if(r.ok)notes=await r.text();else notes=null}catch{notes=null}syncNotes()}
+async function loadNotes(){try{let r=await fetch('notes.md',{cache:'no-store'});if(r.ok)notes=await r.text();else notes=null}catch{notes=null}syncNotes()}
 function go(n,allSteps=false,still=false){
  kill(); staticMode=still||print;document.body.classList.toggle('static',staticMode);let prev=cur;
  slides.forEach(s=>{s.classList.remove('active');let v=s.querySelector('video');if(v)v.pause()});

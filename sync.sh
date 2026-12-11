@@ -10,7 +10,7 @@ cp -R "$SRC/fonts" "$SRC/vendor" "$OUT/"
 cp "$SRC/대본.md" "$OUT/notes.md"
 cp "$SRC/생성형AI활용_발표자료.pdf" "$OUT/slides.pdf"
 # 덱이 실제로 쓰는 그림만
-for f in $(grep -oh 'assets/[A-Za-z0-9_.-]*' "$SRC/index.html" "$SRC/deck.css" "$SRC/deck.js" | sort -u); do cp "$SRC/$f" "$OUT/$f"; done
+for f in $(grep -oh 'assets/[A-Za-z0-9_./-]*\.\(png\|jpg\|jpeg\|svg\|webp\|gif\)' "$SRC/index.html" "$SRC/deck.css" "$SRC/deck.js" | sort -u); do mkdir -p "$OUT/$(dirname "$f")"; cp "$SRC/$f" "$OUT/$f"; done
 # 영상: 짧은 판 11편만, 영문 이름으로
 for f in "1_헬피챗/D1_문서생성" "1_헬피챗/D2_문서직접편집" "1_헬피챗/D3_PPT생성" "1_헬피챗/D4_에이전트_만들기" "1_헬피챗/D5_마켓플레이스_수업지도안" "1_헬피챗/D5b_학습모드" "1_헬피챗/D8_세특_일괄" "1_헬피챗/D9_한글양식_올려고치기" "2_관리/D7_공동토큰_계정" "3_헬피코드/D10_한글보고서" "3_헬피코드/D6_간편코딩"; do
   id="$(basename "$f" | cut -d_ -f1)"; cp "$V/$f.mp4" "$OUT/videos/$id.mp4"
