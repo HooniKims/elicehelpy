@@ -211,3 +211,21 @@ body.print{overflow:visible;height:auto;width:1920px;background:white}body.print
 .static .scene-wrap,.static .scene-art,body.print .scene-wrap,body.print .scene-art{opacity:1!important;visibility:visible!important;transform:none!important;clip-path:none!important;filter:none!important}
 .static .dash-box,body.print .dash-box{display:none!important}
 @media print{.scene-wrap,.scene-art{opacity:1!important;visibility:visible!important;transform:none!important;clip-path:none!important;filter:none!important}.dash-box{display:none!important}}
+/* 40차: 48장(걸린 시간) 2단계 — 일곱 숫자 일괄 + 의미 강조 오버레이 */
+.metrics-stage{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.timemetrics .metricsgrid.metrics7{flex:1;height:100%;margin-top:8px;transform-origin:center center}
+.metrics-stage.summarized .metricsgrid.metrics7{opacity:.25;transform:scale(.96);filter:blur(2px)}
+.metric-sparks{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:visible}
+.metric-sparks i{position:absolute;top:0;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFFFFF 0,#B853EA 46%,#7A10B8 100%);box-shadow:0 0 22px 6px rgba(122,16,184,.55),0 0 42px 10px rgba(153,134,254,.42);opacity:0;pointer-events:none}
+.metrics-summary{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:6;pointer-events:none}
+.metrics-card{max-width:1360px;width:82%;padding:54px 66px 46px;border-radius:40px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:3px solid rgba(153,134,254,.55);box-shadow:0 28px 72px rgba(115,83,234,.22);display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px}
+.metrics-meaning{font-family:'Elice DX Neolli',Pretendard,sans-serif;font-weight:600;font-size:88px;line-height:1.25;letter-spacing:-.035em;color:var(--ink);margin:0;max-width:1080px}
+.metrics-meaning .keep-phrase{white-space:nowrap}
+.metrics-meaning .hl-bar{bottom:5px;height:42%;background:rgba(184,83,234,.28);border-radius:10px}
+.metrics-total-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:4px 28px}
+.metrics-total{font-family:'Elice DX Neolli',Pretendard,sans-serif;font-weight:700;font-size:144px;line-height:1.05;letter-spacing:-.04em;color:var(--violet);position:relative;z-index:2;white-space:nowrap}
+.metrics-glow{position:absolute;inset:-34px -76px;border-radius:999px;background:radial-gradient(ellipse at center,rgba(184,83,234,.52) 0%,rgba(115,83,234,.24) 44%,transparent 72%);opacity:0;pointer-events:none;z-index:1}
+.static .timemetrics .metricsgrid.metrics7,body.print .timemetrics .metricsgrid.metrics7{opacity:.25!important;visibility:visible!important;transform:scale(.96)!important;filter:blur(2px)!important}
+.static .metric-sparks,body.print .metric-sparks{display:none!important}
+.static .metrics-summary,body.print .metrics-summary{opacity:1!important;visibility:visible!important;transform:none!important}
+@media print{.timemetrics .metricsgrid.metrics7{opacity:.25!important;visibility:visible!important;transform:scale(.96)!important;filter:blur(2px)!important}.metric-sparks{display:none!important}.metrics-summary{opacity:1!important;visibility:visible!important;transform:none!important}}
